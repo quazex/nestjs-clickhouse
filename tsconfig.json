@@ -1,11 +1,11 @@
 {
   "compilerOptions": {
     "outDir": "lib",
-    "module": "CommonJS",
-    "moduleResolution": "Node",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "esModuleInterop": true,
 
-    "target": "ES2021",
+    "target": "es2025",
     "lib": [
       "ESNext",
     ],

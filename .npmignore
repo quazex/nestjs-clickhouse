@@ -4,7 +4,7 @@
 .releaserc.json
 tsconfig*
 eslintrc*
-jest*json
+vitest*
 nest*json
 config*json
 *.md

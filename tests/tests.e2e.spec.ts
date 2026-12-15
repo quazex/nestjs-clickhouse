@@ -1,21 +1,15 @@
 import { faker } from '@faker-js/faker'
-import { afterAll, beforeAll, describe, expect, test } from '@jest/globals'
 import { DateTime } from 'luxon'
-import { TestingClickHouseFactory } from './tests.factory'
-import { TTestingDocument } from './tests.types'
+import { describe, expect } from 'vitest'
+import { test, TTestingDocument } from './testing'
 
 describe('ClickHouse > E2E', () => {
-  const tModule = new TestingClickHouseFactory()
-
-  beforeAll(tModule.init.bind(tModule))
-  afterAll(tModule.close.bind(tModule))
-
-  test('Check connection', async() => {
-    const isHealth = await tModule.service.ping()
+  test('Check connection', async({ clickhouse }) => {
+    const isHealth = await clickhouse.service.ping()
     expect(isHealth).toBe(true)
   })
 
-  test('Check write/read operations', async() => {
+  test('Check write/read operations', async({ clickhouse }) => {
     const total = faker.number.int({ min: 10, max: 20 })
 
     const faked = Array(total).fill({}).map<TTestingDocument>(() => ({
@@ -24,8 +18,8 @@ describe('ClickHouse > E2E', () => {
       updated: DateTime.utc().toFormat('yyyy-MM-dd HH:mm:ss'),
     }))
 
-    await tModule.service.write(faked)
-    const reply = await tModule.service.read()
+    await clickhouse.service.write(faked)
+    const reply = await clickhouse.service.read()
 
     expect(reply).toBeDefined()
     expect(reply.length).toBe(faked.length)

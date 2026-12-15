@@ -1,14 +1,21 @@
 import quazexConfig from '@quazex/eslint-config'
-import { globalIgnores } from 'eslint/config'
+import { defineConfig, globalIgnores } from 'eslint/config'
 
-export const eslintIgnore = globalIgnores([
-  'lib/**',
+const ignore = globalIgnores([
+  'lib',
+  'node_modules',
+  'eslint.config.mjs',
+  'vitest.config.mts',
 ])
 
-export default [
-  ...quazexConfig,
-  eslintIgnore,
+export default defineConfig(
+  quazexConfig,
+  ignore,
   {
+    files: [
+      'source/**/*.ts',
+      'tests/**/*.ts',
+    ],
     languageOptions: {
       parserOptions: {
         project: './tsconfig.json',
@@ -20,4 +27,4 @@ export default [
       'max-classes-per-file': ['off'],
     },
   },
-]
+)
