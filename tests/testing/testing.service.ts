@@ -1,7 +1,7 @@
-import { ClickHouseClient } from '@clickhouse/client'
 import { Injectable, OnModuleInit } from '@nestjs/common'
-import { InjectClickHouse } from '../source/clickhouse.decorators'
+import { InjectClickHouse } from '../../source/clickhouse.decorators'
 import { TTestingDocument } from './tests.types'
+import type { ClickHouseClient } from '@clickhouse/client'
 
 @Injectable()
 export class TestingClickHouseService implements OnModuleInit {

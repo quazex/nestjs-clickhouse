@@ -1,18 +1,27 @@
-import { ClickHouseClientConfigOptions } from '@clickhouse/client'
 import { Faker, faker } from '@faker-js/faker'
-import { describe, expect, jest, test } from '@jest/globals'
 import { Injectable, Module, ValueProvider } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+import { ClickHouseProviders, ClickHouseTokens } from '../source'
 import { ClickHouseOptionsFactory } from '../source/clickhouse.interfaces'
 import { ClickHouseModule } from '../source/clickhouse.module'
-
-jest.mock('@clickhouse/client', () => ({
-  createClient: jest.fn().mockReturnValue({
-    close: jest.fn(),
-  }),
-}))
+import type { ClickHouseClient, ClickHouseClientConfigOptions } from '@clickhouse/client'
 
 describe('ClickHouse > Unit', () => {
+  // Клиент подменяется шпионом, а не vi.mock('@clickhouse/client'): при isolate: false мок модуля протёк бы в другие файлы
+  beforeEach(() => {
+    vi.spyOn(ClickHouseProviders, 'getClient').mockReturnValue({
+      provide: ClickHouseTokens.CLIENT,
+      useFactory: () => ({
+        close: vi.fn(),
+      }) as unknown as ClickHouseClient,
+    })
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   test('forRoot()', async() => {
     const tBuilder = Test.createTestingModule({
       imports: [

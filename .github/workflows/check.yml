@@ -31,4 +31,4 @@ jobs:
       - run: npm ci
       - run: npm run dev:check
       - run: npm run dev:lint
-      - run: npm run dev:test
+      - run: npm run test:run

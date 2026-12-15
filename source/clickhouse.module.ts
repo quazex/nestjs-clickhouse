@@ -1,8 +1,8 @@
-import { ClickHouseClient, ClickHouseClientConfigOptions } from '@clickhouse/client'
 import { DynamicModule, Global, Module, OnModuleDestroy } from '@nestjs/common'
 import { InjectClickHouse } from './clickhouse.decorators'
 import { ClickHouseAsyncOptions } from './clickhouse.interfaces'
 import { ClickHouseProviders } from './clickhouse.providers'
+import type { ClickHouseClient, ClickHouseClientConfigOptions } from '@clickhouse/client'
 
 @Global()
 @Module({})
