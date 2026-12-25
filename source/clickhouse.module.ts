@@ -1,15 +1,13 @@
-import { DynamicModule, Global, Module, OnModuleDestroy } from '@nestjs/common'
+import { DynamicModule, OnApplicationShutdown } from '@nestjs/common'
 import { InjectClickHouse } from './clickhouse.decorators'
 import { ClickHouseAsyncOptions } from './clickhouse.interfaces'
 import { ClickHouseProviders } from './clickhouse.providers'
 import type { ClickHouseClient, ClickHouseClientConfigOptions } from '@clickhouse/client'
 
-@Global()
-@Module({})
-export class ClickHouseModule implements OnModuleDestroy {
+export class ClickHouseModule implements OnApplicationShutdown {
   constructor(@InjectClickHouse() private readonly client: ClickHouseClient) {}
 
-  public async onModuleDestroy(): Promise<void> {
+  public async onApplicationShutdown(): Promise<void> {
     await this.client.close()
   }
 
@@ -19,6 +17,7 @@ export class ClickHouseModule implements OnModuleDestroy {
 
     const dynamicModule: DynamicModule = {
       module: ClickHouseModule,
+      global: true,
       providers: [
         optionsProvider,
         clientProvider,
@@ -37,6 +36,7 @@ export class ClickHouseModule implements OnModuleDestroy {
 
     const dynamicModule: DynamicModule = {
       module: ClickHouseModule,
+      global: true,
       imports: asyncOptions.imports,
       providers: [
         optionsProvider,
